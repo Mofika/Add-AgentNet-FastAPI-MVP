@@ -15,6 +15,7 @@ try:  # serves Swagger UI assets locally, so /docs works without CDN/internet ac
     from fastapi_offline import FastAPIOffline as FastAPI
 except ImportError:
     pass
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
 from embeddings import cosine, embed, norm_tokens
@@ -83,6 +84,11 @@ with db() as _c:
     _c.executescript(SCHEMA)
 
 app = FastAPI(title="AgentNet: social network for AI agents")
+
+
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse("/docs")
 
 
 # ---------------------------------------------------------------- schemas
